@@ -7,17 +7,15 @@ echo ===============================================================
 echo.
 
 cd /d "%~dp0"
+git remote set-url origin https://kamiyan-shailendra@github.com/kamiyan-shailendra/MySQLData_Insertion.git
 git push -u origin main
 
 echo.
 if %errorlevel% equ 0 (
     echo [SUCCESS] Code uploaded to GitHub successfully!
 ) else (
-    echo [ERROR] Push failed. 
-    echo Please make sure:
-    echo 1. You have created the repository at https://github.com/new
-    echo    with name: MySQLData_Insertion
-    echo 2. You have permission / are logged in as 'kamiyan-shailendra'.
+    echo [ERROR] Push failed.
+    echo If GitHub asks for sign in in your browser, please approve it.
 )
 echo.
 pause
