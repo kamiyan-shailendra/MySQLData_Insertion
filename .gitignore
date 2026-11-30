@@ -1,0 +1,26 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Sensitive database credentials
+config.json
+
+# Large data files (keep sample_data intact)
+*.xlsx
+*.xls
+*.csv
+!sample_data/*.csv
+!sample_data/*.xlsx
+
+# OS generated
+.DS_Store
+Thumbs.db

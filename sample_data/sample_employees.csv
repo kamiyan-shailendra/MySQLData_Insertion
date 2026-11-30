@@ -1,0 +1,11 @@
+emp_id,full_name,email,department,salary,joining_date,city
+101,Rahul Sharma,rahul.sharma@example.com,Sales,55000,2023-01-15,Mumbai
+102,Pooja Patel,pooja.patel@example.com,Engineering,85000,2022-06-20,Bengaluru
+103,Amit Verma,amit.verma@example.com,Marketing,48000,2023-04-10,Delhi
+104,Sneha Kulkarni,sneha.k@example.com,HR,52000,2021-11-01,Pune
+105,Vikram Singh,vikram.s@example.com,Engineering,92000,2020-08-25,Hyderabad
+101,Rahul Sharma (Duplicate),rahul.sharma@example.com,Sales,55000,2023-01-15,Mumbai
+106,Neha Gupta,neha.gupta@example.com,Finance,65000,2022-09-12,Jaipur
+107,Rohan Das,rohan.das@example.com,Operations,45000,2024-02-01,Kolkata
+108,Ananya Roy,ananya.roy@example.com,Engineering,78000,2023-07-19,Noida
+102,Pooja Patel (Duplicate),pooja.patel@example.com,Engineering,85000,2022-06-20,Bengaluru
