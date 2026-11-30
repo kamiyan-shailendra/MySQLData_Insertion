@@ -1,0 +1,14 @@
+__pycache__
+*.py[cod]
+*$py.class
+*.pyd
+.git
+.gitignore
+.env
+config.json
+.streamlit/secrets.toml
+*.xlsx
+*.xls
+*.csv
+!sample_data/*.csv
+!sample_data/*.xlsx

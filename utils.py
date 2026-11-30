@@ -13,7 +13,13 @@ from typing import Tuple, List, Dict, Set, Any, Optional
 CONFIG_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json")
 
 def load_saved_config() -> Dict[str, Any]:
-    """Loads saved DB connection configuration if it exists."""
+    """
+    Loads DB connection configuration with multi-tier cloud support:
+    Tier 1: Streamlit Cloud Secrets (st.secrets["mysql"])
+    Tier 2: Environment variables (MYSQL_HOST, MYSQL_PORT, etc.)
+    Tier 3: Local config.json
+    Tier 4: Default localhost values
+    """
     default_config = {
         "host": "localhost",
         "port": 3306,
@@ -22,6 +28,8 @@ def load_saved_config() -> Dict[str, Any]:
         "database": "",
         "remember": False
     }
+
+    # Tier 3: Local config.json
     if os.path.exists(CONFIG_FILE):
         try:
             with open(CONFIG_FILE, "r", encoding="utf-8") as f:
@@ -29,6 +37,35 @@ def load_saved_config() -> Dict[str, Any]:
                 default_config.update(data)
         except Exception:
             pass
+
+    # Tier 2: Environment Variables (e.g. Docker, Railway, Render, AWS)
+    if os.environ.get("MYSQL_HOST"):
+        default_config["host"] = os.environ.get("MYSQL_HOST")
+    if os.environ.get("MYSQL_PORT"):
+        try:
+            default_config["port"] = int(os.environ.get("MYSQL_PORT"))
+        except ValueError:
+            pass
+    if os.environ.get("MYSQL_USER"):
+        default_config["user"] = os.environ.get("MYSQL_USER")
+    if os.environ.get("MYSQL_PASSWORD") is not None:
+        default_config["password"] = os.environ.get("MYSQL_PASSWORD")
+    if os.environ.get("MYSQL_DATABASE"):
+        default_config["database"] = os.environ.get("MYSQL_DATABASE")
+
+    # Tier 1: Streamlit Cloud Secrets (st.secrets["mysql"])
+    try:
+        import streamlit as st
+        if hasattr(st, "secrets") and "mysql" in st.secrets:
+            sec = st.secrets["mysql"]
+            if "host" in sec: default_config["host"] = str(sec["host"])
+            if "port" in sec: default_config["port"] = int(sec["port"])
+            if "user" in sec: default_config["user"] = str(sec["user"])
+            if "password" in sec: default_config["password"] = str(sec["password"])
+            if "database" in sec: default_config["database"] = str(sec["database"])
+    except Exception:
+        pass
+
     return default_config
 
 def save_config(config: Dict[str, Any]):
